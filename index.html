@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Знание 360 — 1–11 классы</title>
+<meta name="description" content="Тематические уроки, формулы, задания, ВПР, ОГЭ, ЕГЭ и учебные помощники.">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="#"><span class="logo">360</span><span><b>Знание</b><small>школа без пробелов</small></span></a>
+<nav><button class="nav active" data-view="catalog">Уроки</button><button class="nav" data-view="exam">ВПР / ОГЭ / ЕГЭ</button><button class="nav" data-view="assistants">ИИ-помощники</button><button class="nav" data-view="progress">Прогресс</button><button class="nav" data-view="about">О проекте</button></nav>
+<button id="theme" class="square">☼</button>
+</header>
+<main>
+<section id="hero" class="hero">
+<div><span class="eyebrow">1–11 классы · тематические конспекты</span><h1>Не заглушка, а <em>настоящий урок</em></h1>
+<p>Определения, правила, формулы, примеры, типичные ошибки, 15+ заданий и связь с ВПР, ОГЭ или ЕГЭ.</p>
+<div class="actions"><button class="primary" data-scroll="catalogBlock">Выбрать урок</button><button class="secondary" data-view="assistants">ИИ-помощники</button></div>
+<div class="stats"><div><b id="statLessons">—</b><span>уроков</span></div><div><b id="statTasks">—</b><span>заданий</span></div><div><b>3</b><span>помощника</span></div></div></div>
+<div class="heroArt"><div class="bubble b1"></div><div class="bubble b2"></div><div class="core"><strong>1–11</strong><span>классы</span></div><div class="float f1"><i>ƒ</i><b>Формулы</b><small>с объяснением</small></div><div class="float f2"><i>✦</i><b>Конспекты</b><small>по теме</small></div><div class="float f3"><i>AI</i><b>Помощники</b><small>голос, фото, вопрос</small></div></div>
+</section>
+
+<section id="catalogView" class="view active"><div id="catalogBlock" class="shell">
+<div class="sectionHead"><div><span class="eyebrow">Каталог знаний</span><h2>Выбери класс и предмет</h2></div><label class="search">⌕<input id="search" placeholder="Например: закон Ома"></label></div>
+<div id="grades" class="grades"></div><div class="layout"><aside><div class="asideTitle"><b>Предметы</b><small id="subjectCount"></small></div><div id="subjects"></div></aside>
+<section class="lessonArea"><div class="toolbar"><div><small id="path"></small><h3 id="title">Каталог уроков</h3></div><div><select id="difficulty"><option value="">Все уровни</option><option>Базовый</option><option>Практика</option><option>Повышенный</option></select><button id="favFilter" class="mini">☆ Избранное</button></div></div>
+<div id="grid" class="grid"></div><button id="more" class="more">Показать ещё</button></section></div></div></section>
+
+<section id="examView" class="view"><div class="shell page">
+<span class="eyebrow">Экзаменационный центр</span><h2>Отдельные уроки подготовки к ВПР, ОГЭ и ЕГЭ</h2><p class="lead">Выбери экзамен, класс и предмет. Каждая тема ведёт к связанным урокам сайта.</p>
+<div class="examTabs"><button class="examTab active" data-exam="vpr">ВПР</button><button class="examTab" data-exam="oge">ОГЭ</button><button class="examTab" data-exam="ege">ЕГЭ</button></div>
+<div class="examFilters"><select id="examGrade"></select><select id="examSubject"></select><a id="officialExamLink" target="_blank">Официальные материалы ↗</a></div><p id="examNote" class="examNote"></p><div id="examGrid" class="examGrid routes"></div></div></section>
+
+<section id="assistantsView" class="view"><div class="shell page">
+<span class="eyebrow">Учебная лаборатория</span><h2>Три ИИ-помощника</h2><p class="lead">Рабочие браузерные инструменты: запись урока, распознавание фото и поиск объяснений по базе.</p>
+<div class="assistantGrid">
+<article class="assistantCard"><div class="assistantIcon">🎙</div><h3>Диктофон → конспект</h3><p>Записывает речь, создаёт расшифровку и краткий план.</p><div class="assistantActions"><button id="recordStart" class="primary">Начать</button><button id="recordStop" class="secondary" disabled>Стоп</button><button id="recordClear" class="mini">Очистить</button></div><div id="recordStatus" class="status">Микрофон не запущен</div><textarea id="transcript" placeholder="Расшифровка или вставленный текст"></textarea><button id="makeNotes" class="primary wide">Сделать конспект</button><div id="notesResult" class="assistantResult"></div></article>
+<article class="assistantCard"><div class="assistantIcon">📷</div><h3>Фото ДЗ → разбор</h3><p>Распознаёт русский и английский текст, определяет тему и подбирает связанные уроки.</p><label class="upload"><input id="homeworkPhoto" type="file" accept="image/*"><span>Выбрать фотографию</span></label><img id="photoPreview" class="photoPreview"><select id="photoSubject"><option value="">Определить предмет</option></select><button id="recognizePhoto" class="primary wide">Распознать</button><div id="ocrProgress" class="status"></div><textarea id="ocrText" placeholder="Распознанное условие"></textarea><button id="analyzeHomework" class="secondary wide">Построить разбор</button><div id="homeworkResult" class="assistantResult"></div></article>
+<article class="assistantCard"><div class="assistantIcon">✨</div><h3>Учебный помощник</h3><p>Находит конспект, правила, формулы и подходящие уроки.</p><div id="chatLog" class="chatLog"><div class="botBubble">Напиши: «Объясни закон Ома» или «Как решать квадратные уравнения?»</div></div><div class="chatComposer"><textarea id="chatInput" placeholder="Вопрос"></textarea><button id="chatSend" class="primary">Отправить</button></div><div class="apiNote">Локальный режим работает по встроенной базе. Свободный генеративный AI потребует безопасного серверного API.</div></article>
+</div></div></section>
+
+<section id="progressView" class="view"><div class="shell page"><span class="eyebrow">Личный маршрут</span><h2>Мой прогресс</h2><div class="summaries"><article><span>Пройдено</span><b id="doneCount">0</b></article><article><span>Избранное</span><b id="favCount">0</b></article><article><span>Ответов</span><b id="solvedCount">0</b></article></div><div id="progressList"></div></div></section>
+
+<section id="aboutView" class="view"><div class="shell page"><span class="eyebrow">Методическая модель</span><h2>Что находится внутри урока</h2><div class="methods">
+<article><b>01</b><h3>Тематический конспект</h3><p>Объяснение именно выбранной темы.</p></article><article><b>02</b><h3>Термины</h3><p>Определения и признаки.</p></article><article><b>03</b><h3>Формулы</h3><p>Формула, смысл и применение.</p></article><article><b>04</b><h3>Примеры</h3><p>Базовый и повышенный уровни.</p></article><article><b>05</b><h3>15+ заданий</h3><p>По содержанию урока.</p></article><article><b>06</b><h3>Экзамены</h3><p>ВПР, ОГЭ и ЕГЭ.</p></article></div>
+<div class="note"><h3>Источники структуры</h3><p>Конспекты написаны заново. Темы сверяются с ЕДСОО, ФИОКО и ФИПИ.</p><a href="https://edsoo.ru/rabochie-programmy/" target="_blank">ЕДСОО</a><a href="https://www.fioco.ru/obraztsi_i_opisaniya_vpr" target="_blank">ФИОКО</a><a href="https://fipi.ru/navigator-podgotovki" target="_blank">ФИПИ</a></div></div></section>
+</main>
+<footer><div class="brand"><span class="logo">360</span><span><b>Знание</b><small>школа без пробелов</small></span></div><span>Полная учебная основа</span></footer>
+<dialog id="lesson"><button id="close" class="close">×</button><div id="lessonInner"></div></dialog>
+<script src="data.js"></script><script src="knowledge.js"></script><script src="app.js"></script>
+</body></html>
